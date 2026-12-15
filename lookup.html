@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>查｜甜品原料與做法 - 境花水悅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #d99b52;
+      --primary-soft: rgba(217, 155, 82, 0.14);
+      --secondary: #8ea48e;
+      --bg: #121116;
+      --card-bg: #1d1b24;
+      --text-main: #f2ece1;
+      --text-muted: #a69f95;
+      --border: rgba(242, 236, 225, 0.12);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 40px 20px 64px;
+      background-image:
+        radial-gradient(circle at 15% 5%, rgba(217, 155, 82, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(142, 164, 142, 0.07) 0%, transparent 40%);
+      min-height: 100vh;
+    }
+
+    .container { max-width: 720px; margin: 0 auto; }
+
+    .top-nav { margin-bottom: 28px; }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+      text-decoration: none;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .back-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .page-header { margin-bottom: 28px; }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(217, 155, 82, 0.3);
+      font-size: 0.82rem;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle { color: var(--text-muted); font-size: 0.95rem; }
+
+    .selector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .select-btn {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      font-size: 1rem;
+      font-family: 'Noto Serif TC', serif;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .select-btn:hover {
+      border-color: rgba(217, 155, 82, 0.5);
+    }
+
+    .select-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .detail-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .detail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 20px;
+    }
+
+    .detail-name {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .detail-price {
+      color: var(--primary);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .detail-block + .detail-block {
+      margin-top: 18px;
+    }
+
+    .detail-label {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .detail-text {
+      color: var(--text-main);
+      font-size: 0.98rem;
+    }
+
+    @media (max-width: 600px) {
+      .selector-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-btn" href="index.html">← 回首頁</a>
+    </nav>
+
+    <header class="page-header">
+      <span class="badge">🔍 小工具 · 查</span>
+      <h1>甜品原料與做法</h1>
+      <p class="subtitle">點選一項甜品，看看它的價錢、原料與我們怎麼熬煮。</p>
+    </header>
+
+    <div class="selector-grid">
+      <button class="select-btn active" type="button" onclick="showItem('grass', this)">🍵 燒仙草</button>
+      <button class="select-btn" type="button" onclick="showItem('soy', this)">🥛 豆漿豆花</button>
+      <button class="select-btn" type="button" onclick="showItem('sesame', this)">🖤 芝麻糊</button>
+    </div>
+
+    <main class="detail-card" id="detail-card" aria-live="polite">
+      <div class="detail-top">
+        <h2 class="detail-name" id="item-name">🍵 燒仙草</h2>
+        <span class="detail-price" id="item-price">NT$ 65</span>
+      </div>
+      <div class="detail-block">
+        <div class="detail-label">使用原料</div>
+        <p class="detail-text" id="item-ingredients">關西陳年仙草乾、二砂糖、手工芋圓與地瓜圓、雲林焙炒花生。</p>
+      </div>
+      <div class="detail-block">
+        <div class="detail-label">製作方式</div>
+        <p class="detail-text" id="item-method">將仙草乾清洗後以小火慢熬 4 小時釋放膠質，過濾後加入少許太白粉水勾芡至滑順微稠，起鍋前放入現煮芋圓與脆口花生。</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const ITEMS = {
+      grass: {
+        name: '🍵 燒仙草',
+        price: 'NT$ 65',
+        ingredients: '關西陳年仙草乾、二砂糖、手工芋圓與地瓜圓、雲林焙炒花生。',
+        method: '將仙草乾清洗後以小火慢熬 4 小時釋放膠質，過濾後加入少許太白粉水勾芡至滑順微稠，起鍋前放入現煮芋圓與脆口花生。'
+      },
+      soy: {
+        name: '🥛 豆漿豆花',
+        price: 'NT$ 60',
+        ingredients: '非基改台灣黃豆、天然鹽滷、熬煮軟花生、微糖或無糖濃豆漿。',
+        method: '黃豆浸泡一夜後現磨煮沸，濾除豆渣並以鹽滷沖製靜置成綿密豆花；盛碗後淋上溫熱濃醇豆漿，保留純粹豆香。'
+      },
+      sesame: {
+        name: '🖤 芝麻糊',
+        price: 'NT$ 75',
+        ingredients: '低溫烘焙黑芝麻、蓬萊米、冰糖、手工白玉小湯圓。',
+        method: '將焙香黑芝麻與浸泡過的蓬萊米一同細磨成漿，以小火不斷攪拌熬煮至濃郁滑順，最後放上兩顆軟糯白玉湯圓。'
+      }
+    };
+
+    function showItem(key, btn) {
+      const data = ITEMS[key];
+      document.getElementById('item-name').textContent = data.name;
+      document.getElementById('item-price').textContent = data.price;
+      document.getElementById('item-ingredients').textContent = data.ingredients;
+      document.getElementById('item-method').textContent = data.method;
+
+      document.querySelectorAll('.select-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

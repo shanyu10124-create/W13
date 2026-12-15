@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>說明｜深夜食記小卡 - 境花水悅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #d99b52;
+      --primary-soft: rgba(217, 155, 82, 0.14);
+      --secondary: #8ea48e;
+      --bg: #121116;
+      --card-bg: #1d1b24;
+      --text-main: #f2ece1;
+      --text-muted: #a69f95;
+      --border: rgba(242, 236, 225, 0.12);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 40px 20px 64px;
+      background-image:
+        radial-gradient(circle at 15% 5%, rgba(217, 155, 82, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(142, 164, 142, 0.07) 0%, transparent 40%);
+      min-height: 100vh;
+    }
+
+    .container { max-width: 720px; margin: 0 auto; }
+
+    .top-nav { margin-bottom: 28px; }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+      text-decoration: none;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .back-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .page-header { margin-bottom: 28px; }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(217, 155, 82, 0.3);
+      font-size: 0.82rem;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle { color: var(--text-muted); font-size: 0.95rem; }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .field { margin-bottom: 18px; }
+
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: #121116;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.96rem;
+    }
+
+    .field textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #121116;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      margin-top: 4px;
+    }
+
+    .btn-primary:hover { opacity: 0.9; }
+
+    .output-box {
+      margin-top: 24px;
+      padding: 20px;
+      background: #121116;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .output-title {
+      font-size: 0.88rem;
+      color: var(--secondary);
+    }
+
+    .copy-btn {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(217, 155, 82, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .copy-btn:hover { background: var(--primary); color: #121116; }
+
+    pre#output-text {
+      white-space: pre-wrap;
+      font-family: inherit;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-btn" href="index.html">← 回首頁</a>
+    </nav>
+
+    <header class="page-header">
+      <span class="badge">✍️ 小工具 · 說明</span>
+      <h1>深夜食記小卡</h1>
+      <p class="subtitle">填寫今晚吃的品項、聯想到的畫面與整體感受，產生一段可以複製的文字。</p>
+    </header>
+
+    <main class="panel">
+      <div class="field">
+        <label for="food-item">今天吃的品項</label>
+        <select id="food-item">
+          <option value="燒仙草">🍵 燒仙草</option>
+          <option value="豆漿豆花">🥛 豆漿豆花</option>
+          <option value="芝麻糊">🖤 芝麻糊</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="imagery">聯想到的畫面</label>
+        <textarea id="imagery" placeholder="例如：下雨天巷口暖黃的街燈，耳機裡播著慢節奏的 R&B..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="feeling">整體感受</label>
+        <textarea id="feeling" placeholder="例如：不甜不膩，剛剛好把今天的疲憊收尾。"></textarea>
+      </div>
+
+      <button class="btn-primary" type="button" onclick="generateNote()">產生文字</button>
+
+      <div class="output-box">
+        <div class="output-header">
+          <span class="output-title">產生的文字</span>
+          <button class="copy-btn" type="button" id="copy-btn" onclick="copyNote()">複製文字</button>
+        </div>
+        <pre id="output-text">填寫上方內容後，點擊「產生文字」。</pre>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function generateNote() {
+      const item = document.getElementById('food-item').value;
+      const imagery = document.getElementById('imagery').value.trim() || '（還沒寫下畫面）';
+      const feeling = document.getElementById('feeling').value.trim() || '（還沒寫下感受）';
+
+      const text = `🌙 境花水悅 · 深夜食記\n\n今晚點了：${item}\n腦海裡的畫面：${imagery}\n整體感受：${feeling}\n\n— 你有故事，我有食物。`;
+      document.getElementById('output-text').textContent = text;
+      document.getElementById('copy-btn').textContent = '複製文字';
+    }
+
+    function copyNote() {
+      const text = document.getElementById('output-text').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById('copy-btn').textContent = '已複製！';
+      });
+    }
+  </script>
+</body>
+</html>

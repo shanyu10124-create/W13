@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>毛小孩の家 - 寵物美容工作室</title>
+  <title>境花水悅 - 深夜豆花店</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #f6a27e;
-      --primary-dark: #e07a5f;
-      --secondary: #81b29a;
-      --bg: #fdfaf6;
-      --card-bg: #ffffff;
-      --text-main: #3d405b;
-      --text-muted: #6b7082;
-      --border: #f0eae1;
-      --shadow: 0 8px 24px rgba(61, 64, 91, 0.08);
-      --radius: 18px;
+      --primary: #d99b52;
+      --primary-soft: rgba(217, 155, 82, 0.14);
+      --secondary: #8ea48e;
+      --bg: #121116;
+      --bg-elevated: #1a1820;
+      --card-bg: #1d1b24;
+      --text-main: #f2ece1;
+      --text-muted: #a69f95;
+      --border: rgba(242, 236, 225, 0.1);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
     }
 
     * {
@@ -31,142 +32,177 @@
       font-family: 'Noto Sans TC', sans-serif;
       background-color: var(--bg);
       color: var(--text-main);
-      line-height: 1.7;
-      padding-bottom: 60px;
+      line-height: 1.75;
+      padding-bottom: 64px;
+      background-image:
+        radial-gradient(circle at 15% 5%, rgba(217, 155, 82, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(142, 164, 142, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(217, 155, 82, 0.08) 0%, transparent 50%);
     }
 
     .container {
       width: 100%;
       max-width: 1000px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
     /* 頂部 Header & 介紹 */
     header {
-      background: linear-gradient(135deg, #fff5eb 0%, #ffece4 100%);
-      padding: 48px 0 36px;
-      border-bottom: 2px dashed #f3d5c5;
-      margin-bottom: 36px;
+      background: linear-gradient(180deg, #1b1822 0%, #121116 100%);
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 44px;
     }
 
     .shop-title-badge {
       display: inline-block;
-      background-color: var(--secondary);
-      color: #fff;
-      font-size: 0.9rem;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(217, 155, 82, 0.3);
+      font-size: 0.85rem;
       padding: 4px 14px;
       border-radius: 999px;
       font-weight: 500;
-      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
     }
 
     h1.shop-name {
-      font-size: 2.4rem;
-      color: var(--primary-dark);
+      font-family: 'Noto Serif TC', serif;
+      font-size: 2.6rem;
+      color: var(--text-main);
       margin-bottom: 16px;
+      letter-spacing: 3px;
+      font-weight: 700;
+    }
+
+    .tagline {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 14px;
       letter-spacing: 1px;
     }
 
     .intro-text {
-      font-size: 1.1rem;
-      color: var(--text-main);
+      font-size: 1.05rem;
+      color: var(--text-muted);
       margin-bottom: 24px;
-      max-width: 760px;
+      max-width: 700px;
     }
 
     .intro-text p + p {
       margin-top: 8px;
     }
 
+    .features-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 400;
+    }
+
     .info-cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
-      margin-top: 24px;
+      margin-top: 28px;
     }
 
     .info-card {
-      background-color: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(8px);
+      background-color: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 20px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      padding: 18px 20px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .info-card.highlight {
+      background: linear-gradient(145deg, rgba(217, 155, 82, 0.14) 0%, rgba(29, 27, 36, 0.95) 100%);
+      border-color: rgba(217, 155, 82, 0.45);
+      box-shadow: 0 8px 24px rgba(217, 155, 82, 0.12);
+    }
+
+    .info-card.highlight .value {
+      color: var(--primary);
+      font-weight: 700;
     }
 
     .info-card .label {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       font-weight: 500;
       display: flex;
       align-items: center;
       gap: 6px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .info-card .value {
       font-size: 1.05rem;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--text-main);
     }
 
     .info-card .value a {
-      color: var(--primary-dark);
+      color: var(--primary);
       text-decoration: none;
     }
 
-    .features-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .tag {
-      background-color: #fff;
-      border: 1px solid #ebd4cb;
-      color: var(--primary-dark);
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 0.9rem;
-      font-weight: 500;
+    .info-card .value a:hover {
+      text-decoration: underline;
     }
 
     /* 主要區塊結構 */
     section {
-      margin-bottom: 48px;
+      margin-bottom: 52px;
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
     .section-title {
+      font-family: 'Noto Serif TC', serif;
       font-size: 1.7rem;
       color: var(--text-main);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      position: relative;
+      letter-spacing: 1.5px;
+      display: inline-block;
     }
 
     .section-title::after {
       content: "";
       display: block;
-      width: 40px;
-      height: 4px;
+      width: 36px;
+      height: 3px;
       background-color: var(--primary);
       border-radius: 2px;
-      margin: 8px auto 0;
+      margin: 10px auto 0;
     }
 
-    /* 中間：價目表 & 作品照 */
-    .middle-grid {
+    .section-subtitle {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* 主打商品 Grid */
+    .menu-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
     }
 
     .card {
@@ -177,63 +213,138 @@
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
     .card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(61, 64, 91, 0.12);
+      border-color: rgba(217, 155, 82, 0.4);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border);
     }
 
     .card-header {
-      padding: 16px 20px;
-      background: #faf7f2;
+      padding: 18px 20px 14px;
       border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .card-title {
+      font-family: 'Noto Serif TC', serif;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       color: var(--text-main);
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
+    .card-price {
+      font-size: 0.95rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
     .card-body {
       padding: 20px;
       display: flex;
-      justify-content: center;
-      align-items: center;
-      background-color: #fff;
+      flex-direction: column;
+      gap: 12px;
       flex: 1;
     }
 
-    .card-body img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 10px;
-      display: block;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    .card-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
     }
 
-    /* 下方：衛教卡（美容後照護） */
-    .care-section .care-card {
-      background: var(--card-bg);
+    .card-note {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.84rem;
+      color: var(--secondary);
+    }
+
+    /* 下方：深夜小語 */
+    .story-card {
+      background: linear-gradient(145deg, #1d1b24 0%, #17151d 100%);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
-      overflow: hidden;
-      max-width: 800px;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 36px;
+      text-align: center;
+    }
+
+    .story-quote {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.2rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      line-height: 1.8;
+    }
+
+    .story-detail {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 560px;
       margin: 0 auto;
     }
 
-    .care-section .card-body {
-      padding: 24px;
+    /* 深夜小工具按鈕區 */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .tool-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tool-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .tool-btn-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .tool-btn-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
     }
 
     /* 頁尾 */
     footer {
       text-align: center;
-      padding-top: 20px;
-      font-size: 0.9rem;
+      padding-top: 24px;
+      font-size: 0.88rem;
       color: var(--text-muted);
       border-top: 1px solid var(--border);
       max-width: 1000px;
@@ -243,118 +354,158 @@
     /* 行動裝置響應式調整 */
     @media (max-width: 768px) {
       header {
-        padding: 32px 0 24px;
+        padding: 36px 0 28px;
       }
 
       h1.shop-name {
-        font-size: 1.9rem;
+        font-size: 2rem;
       }
 
-      .intro-text {
-        font-size: 1rem;
-      }
-
-      .middle-grid {
+      .menu-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 18px;
       }
 
-      .card-body {
-        padding: 14px;
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-card {
+        padding: 24px 20px;
       }
 
       .section-title {
-        font-size: 1.4rem;
+        font-size: 1.45rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. 最上面：店名、介紹、營業時間、預約電話 -->
+  <!-- 1. 最上面：店名、介紹、營業時間、聯絡方式 -->
   <header>
     <div class="container">
-      <div class="shop-title-badge">🐾 寵物美容工作室</div>
-      <h1 class="shop-name">毛小孩の家</h1>
+      <div class="shop-title-badge">🌙 深夜豆花店 · Late Night Dessert</div>
+      <h1 class="shop-name">境花水悅</h1>
+      <p class="tagline">「你有故事，我有食物。」</p>
 
       <div class="intro-text">
-        <p>我們是一間開在住宅區的小型寵物美容工作室，一次只接一隻，不關籠、不趕時間。</p>
-        <p>怕生、年紀大、第一次美容的毛孩，都可以慢慢來。</p>
+        <p>深夜的城市節奏慢了下來，我們在巷弄裡留一盞暖黃的燈，播著慵懶的 R&B，等一個還沒睡的你。</p>
+        <p>不趕時間、不問來處，只盛一碗溫熱的甜，陪你把今晚的心事慢慢消化。</p>
       </div>
 
       <div class="features-list">
-        <span class="tag">🐶 服務對象：小型犬、中大型犬、貓</span>
-        <span class="tag">✨ 一對一美容</span>
-        <span class="tag">📷 美容過程可拍照回報給飼主</span>
+        <span class="tag">🥣 每日現煮熱甜湯</span>
+        <span class="tag">🎵 深夜 R&B 選曲</span>
+        <span class="tag">🕯️ 內用不限時</span>
+        <span class="tag">🔌 座位皆附插座</span>
       </div>
 
       <div class="info-cards">
-        <div class="info-card">
-          <div class="label">🕒 營業時間</div>
-          <div class="value">週二至週日 10:00–19:00<br><small style="font-weight: normal; color: #888;">(週一公休)</small></div>
+        <div class="info-card highlight">
+          <div class="label">🕒 營業時間 · 深夜不趕人</div>
+          <div class="value">週二至週日 19:00–02:00<br><small style="font-weight: normal; color: #f2ece1;">內用不限時 · 座位附插座（週一公休）</small></div>
         </div>
 
         <div class="info-card">
-          <div class="label">📞 預約電話</div>
+          <div class="label">📞 預訂 / 外帶電話</div>
           <div class="value">
             <a href="tel:0900000000">0900-000-000</a>
           </div>
         </div>
 
         <div class="info-card">
-          <div class="label">💬 LINE 預約</div>
-          <div class="value">@maoxiaohai</div>
+          <div class="label">💬 IG / LINE</div>
+          <div class="value">@jinghua_sweet</div>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- 2. 中間：價目表和作品照 -->
+    <!-- 小工具導覽 -->
     <section>
       <div class="section-header">
-        <h2 class="section-title">服務價目與美容作品</h2>
+        <h2 class="section-title">深夜小工具</h2>
+        <p class="section-subtitle">點選進入各個小工具，隨時都能回到首頁</p>
+      </div>
+      <div class="tools-grid">
+        <a class="tool-btn" href="calc.html">
+          <span class="tool-btn-title">🧮 算｜甜品計價</span>
+          <span class="tool-btn-desc">輸入今晚吃的碗數，算出總金額</span>
+        </a>
+        <a class="tool-btn" href="lookup.html">
+          <span class="tool-btn-title">🔍 查｜原料與做法</span>
+          <span class="tool-btn-desc">點一項甜品，查看價錢、原料與做法</span>
+        </a>
+        <a class="tool-btn" href="note.html">
+          <span class="tool-btn-title">✍️ 說明｜深夜食記</span>
+          <span class="tool-btn-desc">寫下品項、畫面與感受，一鍵複製</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. 中間：主打商品 -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">深夜主打</h2>
+        <p class="section-subtitle">甜度皆可微調，熱食、溫食都剛好</p>
       </div>
 
-      <div class="middle-grid">
-        <!-- 價目表 -->
+      <div class="menu-grid">
         <article class="card">
+          <img class="card-img" src="grass-jelly.jpg" alt="燒仙草" loading="lazy">
           <div class="card-header">
-            <span>📋</span> 服務價目表
+            <span class="card-title"><span>🍵</span> 燒仙草</span>
+            <span class="card-price">NT$ 65</span>
           </div>
           <div class="card-body">
-            <img src="price.png" alt="毛小孩の家 服務價目表" loading="lazy">
+            <p class="card-desc">慢火熬煮的仙草清香，滑順微甘不苦澀，搭配手工芋圓與脆口花生，暖胃也暖心。</p>
+            <div class="card-note">推薦：加一份小芋圓，口感剛剛好</div>
           </div>
         </article>
 
-        <!-- 作品照 -->
         <article class="card">
+          <img class="card-img" src="soy-tofu-pudding.jpg" alt="豆漿豆花" loading="lazy">
           <div class="card-header">
-            <span>✂️</span> 美容作品照
+            <span class="card-title"><span>🥛</span> 豆漿豆花</span>
+            <span class="card-price">NT$ 60</span>
           </div>
           <div class="card-body">
-            <img src="photo.png" alt="毛小孩の家 美容作品照" loading="lazy">
+            <p class="card-desc">綿密古早味豆花浸潤在濃醇豆漿裡，溫潤順口、豆香自然，深夜吃也不覺得負擔。</p>
+            <div class="card-note">推薦：無糖豆漿＋微甜配料</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="sesame-paste.jpg" alt="芝麻糊" loading="lazy">
+          <div class="card-header">
+            <span class="card-title"><span>🖤</span> 芝麻糊</span>
+            <span class="card-price">NT$ 75</span>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">低溫烘焙黑芝麻現磨熬煮，濃郁厚實卻不甜膩，是一口就能讓思緒安靜下來的味道。</p>
+            <div class="card-note">推薦：熱熱喝，配一點白玉湯圓</div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 3. 下面：衛教卡（美容後照護） -->
-    <section class="care-section">
+    <!-- 3. 下面：深夜小語 -->
+    <section>
       <div class="section-header">
-        <h2 class="section-title">美容後照護</h2>
+        <h2 class="section-title">給夜歸人的小紙條</h2>
       </div>
 
-      <div class="care-card">
-        <div class="card-body">
-          <img src="care.png" alt="美容後照護衛教卡" loading="lazy">
-        </div>
+      <div class="story-card">
+        <p class="story-quote">「有些話白天來不及說，有些疲憊不需要解釋。<br>坐下來喝完這碗熱的，明天再繼續吧。」</p>
+        <p class="story-detail">內用低消為任一碗甜品，店內備有耳機與輕柔音樂，歡迎一個人安靜發呆，也歡迎和朋友小聲聊聊天。</p>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>© 毛小孩の家 寵物美容工作室 · 課堂練習示範頁面</p>
+    <p>© 境花水悅 深夜豆花店 · 你有故事，我有食物</p>
   </footer>
 
 </body>
